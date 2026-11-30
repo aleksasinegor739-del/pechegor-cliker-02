@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🍞 ПЕЧЕГОР КЛИКЕР 02</title>
+<title>ПЕЧЕГОР КЛИКЕР 02</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(160deg,#08091f,#17234b);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
@@ -59,6 +59,21 @@ h1{color:#8eeaff;text-shadow:0 0 15px #38bdf8}
 .location-pet.owned{border-color:#55c9ed}
 .location-pet.locked{opacity:.6}
 .pet-power{color:#8eeaff;font-weight:bold}
+
+/* СТИЛЬ НОВЫХ SVG-ИКОНОК */
+.game-icon{
+display:inline-block;
+width:1.18em;
+height:1.18em;
+vertical-align:-.22em;
+margin:0 .035em;
+flex-shrink:0;
+overflow:visible;
+}
+.big .game-icon{width:1.2em;height:1.2em}
+.location-icon .game-icon{width:1.15em;height:1.15em}
+.boss-icon .game-icon{width:1.15em;height:1.15em}
+.skin-badge .game-icon{width:1.15em;height:1.15em}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.stats{font-size:13px}}
 </style>
 </head>
@@ -1046,6 +1061,207 @@ if(changed)update();
 
 unlockLocationsForRebirths();
 update();
+
+/* =========================================
+   СИСТЕМА УНИКАЛЬНЫХ SVG-ИКОНОК
+   Каждому эмодзи соответствует свой значок.
+   Иконки генерируются без внешних библиотек.
+========================================= */
+
+(function initUniqueIcons(){
+
+const emojiCache=new Map();
+let iconCounter=0;
+
+const emojiPattern=
+/\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?)*|\p{Emoji_Presentation}(?:\uFE0F|\uFE0E)?/gu;
+
+function hashEmoji(value){
+let hash=2166136261;
+for(let i=0;i<value.length;i++){
+hash^=value.charCodeAt(i);
+hash=Math.imul(hash,16777619);
+}
+return hash>>>0;
+}
+
+function createIcon(emoji){
+if(emojiCache.has(emoji)){
+return emojiCache.get(emoji).cloneNode(true);
+}
+
+const hash=hashEmoji(emoji);
+const hue1=hash%360;
+const hue2=(hue1+65+(hash%90))%360;
+const gradientId='pechegor-gradient-'+(++iconCounter);
+
+const shapeType=hash%6;
+const rotation=(hash>>>5)%360;
+const dotCount=2+(hash%4);
+
+let mainShape='';
+
+if(shapeType===0){
+mainShape='<circle cx="16" cy="16" r="10.5" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>';
+}else if(shapeType===1){
+mainShape='<rect x="6" y="6" width="20" height="20" rx="5" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5" transform="rotate('+rotation+' 16 16)"/>';
+}else if(shapeType===2){
+mainShape='<path d="M16 3 L28 16 L16 29 L4 16 Z" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>';
+}else if(shapeType===3){
+mainShape='<path d="M16 3 C22 8 28 9 27 17 C26 25 21 29 16 29 C11 29 5 24 5 17 C4 10 11 8 16 3Z" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>';
+}else if(shapeType===4){
+mainShape='<path d="M16 3 L19.5 11.5 L29 12.5 L22 19 L24 28 L16 23 L8 28 L10 19 L3 12.5 L12.5 11.5 Z" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.3"/>';
+}else{
+mainShape='<path d="M7 5 Q16 1 25 5 L28 16 Q25 27 16 29 Q7 27 4 16Z" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>';
+}
+
+let decorations='';
+
+for(let i=0;i<dotCount;i++){
+const angle=(Math.PI*2*i/dotCount)+(hash%100)/100;
+const x=16+Math.cos(angle)*((hash>>(i*3))%5+9);
+const y=16+Math.sin(angle)*((hash>>(i*4))%5+9);
+decorations+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${1.1+(i%2)*.5}" fill="#ffffff" fill-opacity=".85"/>`;
+}
+
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+svg.setAttribute('viewBox','0 0 32 32');
+svg.setAttribute('class','game-icon');
+svg.setAttribute('aria-hidden','true');
+svg.setAttribute('focusable','false');
+
+svg.innerHTML=`
+<defs>
+<linearGradient id="${gradientId}" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="hsl(${hue1},95%,78%)"/>
+<stop offset="100%" stop-color="hsl(${hue2},85%,43%)"/>
+</linearGradient>
+</defs>
+<circle cx="16" cy="16" r="15" fill="#ffffff" fill-opacity=".07"/>
+${mainShape}
+<path d="M10 10 Q15 6 20 9" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.7" stroke-linecap="round"/>
+${decorations}
+<circle cx="16" cy="16" r="2" fill="#ffffff" fill-opacity=".8"/>
+`;
+
+emojiCache.set(emoji,svg.cloneNode(true));
+return svg;
+}
+
+function isIgnoredTextNode(node){
+const parent=node.parentElement;
+if(!parent)return true;
+return !!parent.closest('script,style,noscript,textarea,input,svg');
+}
+
+function replaceEmojiTextNode(node){
+if(!node||node.nodeType!==Node.TEXT_NODE)return;
+if(isIgnoredTextNode(node))return;
+
+const text=node.nodeValue;
+if(!text||!emojiPattern.test(text)){
+emojiPattern.lastIndex=0;
+return;
+}
+
+emojiPattern.lastIndex=0;
+
+const fragment=document.createDocumentFragment();
+let lastIndex=0;
+let match;
+
+while((match=emojiPattern.exec(text))!==null){
+if(match.index>lastIndex){
+fragment.appendChild(
+document.createTextNode(text.slice(lastIndex,match.index))
+);
+}
+
+fragment.appendChild(createIcon(match[0]));
+lastIndex=match.index+match[0].length;
+}
+
+if(lastIndex<text.length){
+fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
+}
+
+node.parentNode.replaceChild(fragment,node);
+}
+
+function replaceEmojisInElement(element){
+if(!element)return;
+
+if(element.nodeType===Node.TEXT_NODE){
+replaceEmojiTextNode(element);
+return;
+}
+
+if(element.nodeType!==Node.ELEMENT_NODE&&element.nodeType!==Node.DOCUMENT_FRAGMENT_NODE)return;
+
+const walker=document.createTreeWalker(
+element,
+NodeFilter.SHOW_TEXT,
+{
+acceptNode(node){
+return isIgnoredTextNode(node)
+?NodeFilter.FILTER_REJECT
+:NodeFilter.FILTER_ACCEPT;
+}
+}
+);
+
+const textNodes=[];
+while(walker.nextNode()){
+textNodes.push(walker.currentNode);
+}
+
+textNodes.forEach(replaceEmojiTextNode);
+}
+
+/* Убираем эмодзи из заголовка вкладки и системных окон,
+   потому что браузерные окна не поддерживают SVG-иконки. */
+function removeEmojiCharacters(value){
+return String(value).replace(emojiPattern,'').replace(/\s{2,}/g,' ').trim();
+}
+
+document.title='ПЕЧЕГОР КЛИКЕР 02';
+
+const nativeAlert=window.alert.bind(window);
+const nativeConfirm=window.confirm.bind(window);
+
+window.alert=function(message){
+nativeAlert(removeEmojiCharacters(message));
+};
+
+window.confirm=function(message){
+return nativeConfirm(removeEmojiCharacters(message));
+};
+
+/* Заменяем все значки, которые уже появились на странице. */
+replaceEmojisInElement(document.body);
+
+/* Следим за обновлениями игры: магазином, питомцами,
+   порталами, наградами и другими динамическими элементами. */
+const iconObserver=new MutationObserver(records=>{
+for(const record of records){
+if(record.type==='characterData'){
+replaceEmojiTextNode(record.target);
+}else{
+record.addedNodes.forEach(node=>{
+replaceEmojisInElement(node);
+});
+}
+}
+});
+
+iconObserver.observe(document.body,{
+childList:true,
+subtree:true,
+characterData:true
+});
+
+})();
+
 </script>
 </body>
-</html>
+   </html>
