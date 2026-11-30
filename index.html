@@ -208,8 +208,6 @@ const locations=[
 {name:'Измерение вечности',icon:'🌀',desc:'Таинственное измерение, доступное лишь величайшим игрокам.',requiredRebirths:50}
 ];
 
-/* 5 уникальных питомцев для каждой локации.
-   Чем выше номер локации, тем сильнее питомцы. */
 const locationPets=[
 [
 {id:'forest_bunny',name:'Лесной зайчик',emoji:'🐰',mult:2},
@@ -445,8 +443,15 @@ update();
 return true;
 }
 
+/* НОВАЯ СТОИМОСТЬ ПОИСКА ПИТОМЦЕВ:
+   Локация 1 — 50 000
+   Локация 2 — 100 000
+   Локация 3 — 200 000
+   Локация 4 — 400 000
+   Локация 5 — 800 000
+   Локация 6 — 1 600 000 */
 function locationPetCost(locationIndex,ownedCount){
-return Math.floor(500*(locationIndex+1)*Math.pow(2,ownedCount));
+return 50000*Math.pow(2,locationIndex);
 }
 
 function renderLocationPets(index){
