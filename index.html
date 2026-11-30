@@ -8,12 +8,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(160deg,#08091f,#17234b);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
 header{text-align:center;padding:20px}
-h1{color:#8eeaff;text-shadow:0 0 15px #38bdf8}
+h1{color:#8eeaff;text-shadow:0 0 15px #38bdf8;display:inline-flex;align-items:center;gap:10px;margin:0 0 8px}
 .wrap{max-width:1000px;width:94%;margin:auto}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .stat,.panel{background:#142044;border:1px solid #425b91;border-radius:15px;padding:12px}
 .stat{text-align:center}
-.stat small{display:block;color:#b9c7e8}
+.stat small{display:flex;align-items:center;justify-content:center;gap:5px;color:#b9c7e8}
 .stat strong{font-size:20px}
 .layout{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .hero{text-align:center;min-height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -24,80 +24,75 @@ h1{color:#8eeaff;text-shadow:0 0 15px #38bdf8}
 .eyes{position:absolute;top:60px;left:0;right:0;display:flex;justify-content:center;gap:40px}
 .eye{width:16px;height:22px;background:#10213d;border-radius:50%}
 .mouth{position:absolute;top:105px;left:calc(50% - 8px);width:16px;height:9px;border-bottom:3px solid #173451;border-radius:50%}
-.skin-badge{font-size:30px;min-height:38px;margin-bottom:4px}
+.skin-badge{min-height:42px;margin-bottom:4px;display:flex;justify-content:center}
 .tap{border:0;background:none;padding:20px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .tap:active .slime{transform:scale(.93)}
 .hint{color:#b9c7e8}
+.hero p{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .tab,.action{border:0;border-radius:9px;padding:10px;background:#24547a;color:white;font-weight:bold;cursor:pointer}
+.tab{display:inline-flex;align-items:center;gap:6px}
 .tab.active{background:#55c9ed;color:#07152e}
-.action{background:linear-gradient(135deg,#61dafa,#3d92e7);color:#07152e;margin:4px}
+.action{background:linear-gradient(135deg,#61dafa,#3d92e7);color:#07152e;margin:4px;display:inline-flex;align-items:center;gap:6px;justify-content:center}
 .action:disabled{opacity:.4;cursor:not-allowed}
 .item,.portal,.petcard,.world-card,.location-card{background:#0b1531;border:1px solid #34466f;border-radius:12px;padding:12px;margin:9px 0}
 .item{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .desc{flex:1;min-width:120px}
 .desc small,.muted,small{color:#b9c7e8}
+.ic{display:inline-block;vertical-align:middle;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.price{display:inline-flex;align-items:center;gap:5px;font-weight:bold}
+h2,h3{display:flex;align-items:center;gap:8px}
 .petgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .petcard{text-align:center}
-.petcard .big{font-size:32px}
+.petcard .big{display:flex;justify-content:center;margin-bottom:4px}
 .petcard small{display:block;margin:4px}
 .boss{text-align:center;background:#351c45;border:1px solid #a35b83;padding:14px;border-radius:14px;margin-top:12px}
-.boss-icon{font-size:55px}
+.boss-icon{display:flex;justify-content:center}
+.boss h3{justify-content:center}
 .progress,.boss-health{height:12px;background:#253452;border-radius:10px;overflow:hidden;margin:9px 0}
 .progress span,.boss-health span{display:block;height:100%;background:linear-gradient(90deg,#5ee7ff,#a879ff)}
 .notice{text-align:center;color:#aab8dc;font-size:12px}
 .world-card.selected{border-color:#5ee7ff;box-shadow:0 0 12px #38bdf855}
 .location-card.selected{border-color:#c58cff;box-shadow:0 0 14px #a879ff66}
 .location-card.locked{opacity:.72}
-.location-icon{font-size:38px}
-.location-status{font-weight:bold;color:#8eeaff}
+.location-icon{display:flex}
+.location-status{font-weight:bold;color:#8eeaff;display:flex;align-items:center;gap:6px}
 .location-card.selected .location-status{color:#c99bff}
 .location-pets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
 .location-pet{background:#17264a;border:1px solid #405781;border-radius:10px;padding:9px;text-align:center}
-.location-pet .big{font-size:27px}
+.location-pet .big{display:flex;justify-content:center}
 .location-pet small{display:block;margin-top:4px}
 .location-pet.owned{border-color:#55c9ed}
 .location-pet.locked{opacity:.6}
 .pet-power{color:#8eeaff;font-weight:bold}
-
-/* СТИЛЬ НОВЫХ SVG-ИКОНОК */
-.game-icon{
-display:inline-block;
-width:1.18em;
-height:1.18em;
-vertical-align:-.22em;
-margin:0 .035em;
-flex-shrink:0;
-overflow:visible;
-}
-.big .game-icon{width:1.2em;height:1.2em}
-.location-icon .game-icon{width:1.15em;height:1.15em}
-.boss-icon .game-icon{width:1.15em;height:1.15em}
-.skin-badge .game-icon{width:1.15em;height:1.15em}
+.stl{display:flex;align-items:center;gap:6px;margin:6px 0}
+ul.rb{list-style:none;padding-left:0}
+ul.rb li{display:flex;align-items:center;gap:8px;margin:4px 0}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.stats{font-size:13px}}
 </style>
 </head>
 <body>
 
 <header>
-<h1>🍞 ПЕЧЕГОР КЛИКЕР 02</h1>
+<h1><span data-ic="logo" data-size="40"></span> ПЕЧЕГОР КЛИКЕР 02</h1>
 <p>Исследуй миры, собирай питомцев и побеждай боссов!</p>
 </header>
 
 <div class="wrap">
 <div class="stats">
-<div class="stat"><small>💰 Монеты</small><strong id="coins">0</strong></div>
-<div class="stat"><small>⚡ Энергия</small><strong id="energy">100 / 100</strong></div>
-<div class="stat"><small>⭐ Уровень</small><strong id="level">1</strong></div>
+<div class="stat"><small><span data-ic="coin" data-size="18"></span> Монеты</small><strong id="coins">0</strong></div>
+<div class="stat"><small><span data-ic="energy" data-size="18"></span> Энергия</small><strong id="energy">100 / 100</strong></div>
+<div class="stat"><small><span data-ic="level" data-size="18"></span> Уровень</small><strong id="level">1</strong></div>
 </div>
 
 <div class="layout">
 <div class="panel hero">
 <h2 id="rank">Новичок</h2>
-<p id="worldLabel">🌲 Лес</p>
-<p id="locationLabel">📍 Зелёная долина</p>
+<p id="worldLabel"></p>
+<p id="locationLabel"></p>
 <button class="tap" id="tap">
-<div class="skin-badge" id="skinBadge">🩵</div>
+<div class="skin-badge" id="skinBadge"></div>
 <div class="slime" id="slime">
 <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
 <div class="mouth"></div>
@@ -110,16 +105,16 @@ overflow:visible;
 
 <div class="panel">
 <div class="tabs" id="tabs">
-<button class="tab active" data-tab="shop">🛒 Магазин</button>
-<button class="tab" data-tab="worlds">🌍 Миры</button>
-<button class="tab" data-tab="locations">📍 Локации</button>
-<button class="tab" data-tab="portals">🌀 Порталы</button>
-<button class="tab" data-tab="pets">🐾 Питомцы</button>
-<button class="tab" data-tab="skins">🎨 Скины</button>
-<button class="tab" data-tab="luck">🎡 Удача</button>
-<button class="tab" data-tab="inventory">🎒 Инвентарь</button>
-<button class="tab" data-tab="rebirth">♻️ Перерождение</button>
-<button class="tab" data-tab="index">📖 Индекс</button>
+<button class="tab active" data-tab="shop"><span data-ic="tab_shop" data-size="20"></span> Магазин</button>
+<button class="tab" data-tab="worlds"><span data-ic="tab_worlds" data-size="20"></span> Миры</button>
+<button class="tab" data-tab="locations"><span data-ic="tab_locations" data-size="20"></span> Локации</button>
+<button class="tab" data-tab="portals"><span data-ic="tab_portals" data-size="20"></span> Порталы</button>
+<button class="tab" data-tab="pets"><span data-ic="tab_pets" data-size="20"></span> Питомцы</button>
+<button class="tab" data-tab="skins"><span data-ic="tab_skins" data-size="20"></span> Скины</button>
+<button class="tab" data-tab="luck"><span data-ic="tab_luck" data-size="20"></span> Удача</button>
+<button class="tab" data-tab="inventory"><span data-ic="tab_inv" data-size="20"></span> Инвентарь</button>
+<button class="tab" data-tab="rebirth"><span data-ic="tab_rebirth" data-size="20"></span> Перерождение</button>
+<button class="tab" data-tab="index"><span data-ic="tab_index" data-size="20"></span> Индекс</button>
 </div>
 <div id="content"></div>
 </div>
@@ -129,6 +124,255 @@ overflow:visible;
 <script>
 'use strict';
 
+/* ================= БИБЛИОТЕКА ИКОНОК (SVG) ================= */
+const EYES='<circle cx="9" cy="11" r="1.4" fill="#223"/><circle cx="15" cy="11" r="1.4" fill="#223"/>';
+const GLYPHS={
+star:`<path d="M12 2.5l2.8 6 6.5.8-4.8 4.5 1.3 6.5L12 17l-5.8 3.3 1.3-6.5L2.7 9.3l6.5-.8z"/>`,
+moon:`<path d="M15.5 3A9 9 0 1 0 21 15.5 7.5 7.5 0 0 1 15.5 3z"/>`,
+heart:`<path d="M12 21C6 16.5 3 13 3 9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 9 2.5C21 13 18 16.5 12 21z"/>`,
+flame:`<path d="M12 2c.5 4 5.5 6 5.5 11.5a5.5 5.5 0 0 1-11 0c0-2.5 1.5-4 2.5-5 .2 1.8 1 2.8 2 3C11 8 10.5 5 12 2z"/>`,
+drop:`<path d="M12 2.5S19 10 19 14.5a7 7 0 0 1-14 0C5 10 12 2.5 12 2.5z"/><path d="M8.5 14a3.5 3.5 0 0 0 3 3.2" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.4" stroke-linecap="round"/>`,
+crown:`<path d="M3 19l-1-12 5.5 4.5L12 4l4.5 7.5L22 7l-1 12z"/>`,
+gem:`<path d="M7 4h10l5 6-10 11L2 10z"/><path d="M2 10h20M9 4l3 6 3-6M12 21l-3-11M12 21l3-11" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/>`,
+sword:`<path d="M21 3v6l-9 9-6-6 9-9z"/><path d="M5 13l6 6-2.5 2.5L2.5 15.5z"/>`,
+eye:`<path fill-rule="evenodd" d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/><circle cx="12" cy="12" r="1.7"/>`,
+bolt:`<path d="M13.5 2L4.5 13.5H11L9.5 22l10-12.5H13z"/>`,
+snow:`<g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></g>`,
+paw:`<ellipse cx="12" cy="16" rx="5.5" ry="4.5"/><circle cx="5.5" cy="10.5" r="2.2"/><circle cx="9.5" cy="6.5" r="2.2"/><circle cx="14.5" cy="6.5" r="2.2"/><circle cx="18.5" cy="10.5" r="2.2"/>`,
+ghost:`<path d="M12 2.5a7.5 7.5 0 0 0-7.5 7.5v11.5l2.5-2 2.5 2 2.5-2 2.5 2 2.5-2 2.5 2V10A7.5 7.5 0 0 0 12 2.5z"/><circle cx="9" cy="10" r="1.7" fill="#223"/><circle cx="15" cy="10" r="1.7" fill="#223"/>`,
+cat:`<path d="M4 3l4.5 3.5h7L20 3v10a8 8 0 0 1-16 0z"/>${EYES.replace(/cy="11"/g,'cy="12"')}<path d="M11 15h2l-1 1.3z" fill="#223"/>`,
+fox:`<path d="M2.5 4l6 3.5h7l6-3.5-1.5 9L12 22 4 13z"/>${EYES.replace(/cy="11"/g,'cy="12"')}<path d="M10.5 18h3L12 20z" fill="#223"/>`,
+wolf:`<path d="M3 2l5 4h8l5-4-1 10-5 3v3l-3 4-3-4v-3l-5-3z"/>${EYES.replace(/cy="11"/g,'cy="10"')}<path d="M10.5 18h3l-1.5 2z" fill="#223"/>`,
+bunny:`<path d="M7 2c2 0 2.5 4 2 8h6c-.5-4 0-8 2-8 2 1 1.5 7 0 10a7 7 0 1 1-10 0C5.5 9 5 3 7 2z"/>${EYES.replace(/cy="11"/g,'cy="15"')}<path d="M11 17.5h2l-1 1.2z" fill="#223"/>`,
+bear:`<circle cx="5.5" cy="5.5" r="3"/><circle cx="18.5" cy="5.5" r="3"/><circle cx="12" cy="13" r="8.5"/>${EYES.replace(/cy="11"/g,'cy="11.5"')}<ellipse cx="12" cy="15.5" rx="2.4" ry="1.7" fill="#223"/>`,
+bird:`<path d="M22 4c-6 0-8 2-11 4-3 2-6 2-8 1 1 4 3 6 6 6l-2 5c4 0 7-3 9-6 4-2 6-5 6-10z"/><circle cx="16" cy="8" r="1.1" fill="#223"/>`,
+dragon:`<path d="M2 4c4 1 6 3 7 5h6c1-2 3-4 7-5-1 4-2 6-4 8l1 3-5 6h-4l-5-6 1-3C4 10 3 8 2 4z"/>${EYES.replace(/cy="11"/g,'cy="12"')}`,
+robot:`<rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V4" stroke="#fff" stroke-width="2"/><circle cx="12" cy="3.5" r="1.7"/><circle cx="8.5" cy="12.5" r="2" fill="#223"/><circle cx="15.5" cy="12.5" r="2" fill="#223"/><rect x="8" y="16.5" width="8" height="1.6" fill="#223"/>`,
+octo:`<path d="M12 2.5a8 8 0 0 0-8 8c0 2.5 1 4 2 5-.5 2-1.5 3-3 4 3 0 4.5-1 5.5-3 .5 2 1 3.5 3.5 3.5s3-1.5 3.5-3.5c1 2 2.5 3 5.5 3-1.5-1-2.5-2-3-4 1-1 2-2.5 2-5a8 8 0 0 0-8-8z"/>${EYES}`,
+tree:`<path d="M12 2l7 9h-3.5l5 7H3.5l5-7H5z"/><rect x="10.5" y="18" width="3" height="4"/>`,
+sun:`<circle cx="12" cy="12" r="5"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g>`,
+rocket:`<path d="M12 1.5c4 2.5 5.5 7 5 12H7c-.5-5 1-9.5 5-12z"/><path d="M7 11l-3.5 4.5 3.5-.5zM17 11l3.5 4.5-3.5-.5z"/><path d="M9.5 15.5h5L12 22z"/><circle cx="12" cy="9" r="2" fill="#223"/>`,
+volcano:`<path d="M2 21l6.5-12h7L22 21z"/><path d="M9 7l1.5-3M12 6V2M15 7l-1.5-3" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/>`,
+wave:`<g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M2 7c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 13c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 19c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/></g>`,
+cloud:`<path d="M7 19a5 5 0 0 1-.5-10A6 6 0 0 1 18 9.5 4.8 4.8 0 0 1 17.5 19z"/>`,
+candy:`<circle cx="12" cy="9" r="7"/><path d="M12 9m-4 0a4 4 0 1 1 4 4" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.6"/><path d="M12 16v6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>`,
+spiral:`<path d="M12 12c0-1.5 2-1.5 2 0s-2.5 3-4 1.5S9 8.5 12 8c3.5-.5 6 2.5 5.5 5.5S13 20 9 19 2.5 13 4.5 8.5 11 2.5 15 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`,
+bag:`<path d="M6 8h12l1.5 13h-15z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="#fff" stroke-width="2"/>`,
+globe:`<g fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></g>`,
+pin:`<path d="M12 22S4.5 14 4.5 9.5a7.5 7.5 0 0 1 15 0C19.5 14 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.8" fill="#223"/>`,
+book:`<path d="M3 4h7a2 2 0 0 1 2 2v15a2 2 0 0 0-2-2H3zM21 4h-7a2 2 0 0 0-2 2v15a2 2 0 0 1 2-2h7z"/>`,
+gear:`<circle cx="12" cy="12" r="6.5"/><g stroke="#fff" stroke-width="3.2"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></g><circle cx="12" cy="12" r="2.5" fill="#223"/>`,
+battery:`<rect x="2" y="7" width="18" height="10" rx="2"/><rect x="20.5" y="10" width="2" height="4"/><rect x="4.5" y="9.5" width="3" height="5" fill="#223"/><rect x="9" y="9.5" width="3" height="5" fill="#223"/><rect x="13.5" y="9.5" width="3" height="5" fill="#223"/>`,
+cycle:`<g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18.5 2.5v4.5H14M5.5 21.5V17H10"/></g>`,
+wheel:`<g fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7"/></g><circle cx="12" cy="12" r="2.5"/>`,
+cart:`<path d="M1.5 3h3.5l2.7 11.5h11L21.5 6H6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="2"/><circle cx="18" cy="19.5" r="2"/>`,
+magnifier:`<g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6.5 6.5"/></g>`,
+trophy:`<path d="M6 2.5h12v6a6 6 0 0 1-12 0z"/><path d="M6 4.5H2.5c0 4 1.5 5.5 4 6M18 4.5h3.5c0 4-1.5 5.5-4 6" fill="none" stroke="#fff" stroke-width="2"/><rect x="10.5" y="14" width="3" height="4"/><rect x="7" y="18" width="10" height="3" rx="1"/>`,
+lock:`<rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="16" r="1.6" fill="#223"/>`,
+unlock:`<rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 7.6-1.7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16" r="1.6" fill="#223"/>`,
+check:`<path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
+question:`<path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1.2.7-1.5 1.3-1.5 2.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="20" r="1.8"/>`,
+coin:`<circle cx="12" cy="12" r="8.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M12 6.5v11M9 9.5c0-1.5 1.5-2 3-2s3 .7 3 2-1.5 1.8-3 2.2-3 .8-3 2.3 1.5 2 3 2 3-.5 3-2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>`,
+arrow:`<path d="M12 3l7 8h-4.5v10h-5V11H5z"/>`,
+shield:`<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>`,
+key:`<g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="8" cy="8" r="4.5"/><path d="M11.5 11.5L21 21M17 17l3-3M14 14l2.5-2.5"/></g>`,
+ring:`<g fill="none" stroke="#fff" stroke-width="2.8"><circle cx="12" cy="15" r="6.5"/></g><path d="M8.5 3.5h7l2 4-5.5 3-5.5-3z"/>`,
+orb:`<circle cx="12" cy="12" r="9"/><path d="M5 14c4 3 10 3 14 0" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.5"/><ellipse cx="8.5" cy="8" rx="2.5" ry="1.5" fill="rgba(0,0,0,.18)"/>`,
+cube:`<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/>`,
+hourglass:`<path d="M5 2.5h14M5 21.5h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M6.5 2.5h11c0 5-3 7-5.5 9.5 2.5 2.5 5.5 4.5 5.5 9.5h-11c0-5 3-7 5.5-9.5C9.5 9.5 6.5 7.5 6.5 2.5z"/>`,
+feather:`<path d="M20 3C10 3 5 9 5 15v3L3 21l1.5.5L7 19h3c6 0 10-6 10-16z"/>`,
+amulet:`<path d="M5 2c0 7 3 9 7 9s7-2 7-9" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M12 11l4 4-4 7-4-7z"/>`,
+planet:`<circle cx="12" cy="12" r="6.5"/><ellipse cx="12" cy="12" rx="11" ry="3.5" fill="none" stroke="#fff" stroke-width="1.8" transform="rotate(-20 12 12)"/>`,
+castle:`<path d="M3 21V8h3v2h2V8h3v2h2V8h3v2h2V8h3v13h-6v-5a3 3 0 0 0-6 0v5z"/>`,
+fairy:`<path d="M12 12C6 2 2 5 3 9s5 5 9 3zM12 12c6-10 10-7 9-3s-5 5-9 3zM12 12c-5 1-7 5-5 8s4-2 5-8zM12 12c5 1 7 5 5 8s-4-2-5-8z"/>`,
+owl:`<path d="M5 3l3 2.5h8L19 3v11a7 7 0 0 1-14 0z"/><circle cx="9" cy="10" r="2.6" fill="#223"/><circle cx="15" cy="10" r="2.6" fill="#223"/><circle cx="9" cy="10" r="1" fill="#fff"/><circle cx="15" cy="10" r="1" fill="#fff"/><path d="M12 12.5l-1.2 2.5h2.4z" fill="#223"/>`,
+deer:`<path d="M7 2v7M17 2v7M7 5L4 3M17 5l3-2M7 7L4.5 7M17 7l2.5 0" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 9h12l-2 8-4 4-4-4z"/>${EYES.replace(/cy="11"/g,'cy="12"')}<ellipse cx="12" cy="18" rx="1.6" ry="1.1" fill="#223"/>`,
+penguin:`<path d="M12 2c-4 0-6 3-6 8 0 4-2 6-2 9l3 2h10l3-2c0-3-2-5-2-9 0-5-2-8-6-8z"/><path d="M12 9c-2 0-3 2-3 5s1 6 3 6 3-3 3-6-1-5-3-5z" fill="rgba(0,0,0,.18)"/><circle cx="10" cy="7" r="1.2" fill="#223"/><circle cx="14" cy="7" r="1.2" fill="#223"/>`,
+serpent:`<path d="M18 4c-5-2-12 0-12 5s10 4 10 8-6 4-10 2" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="18.5" cy="4" r="2"/>`,
+angel:`<circle cx="12" cy="9" r="5"/><ellipse cx="12" cy="3" rx="5" ry="1.5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M5 22c0-5 3-7 7-7s7 2 7 7z"/>`,
+bat:`<path d="M12 6c-1 0-1.5-1-2-3-1 1-1.5 2-1.5 3.5C6 6 3 7 1.5 10c2-.5 3.5 0 4.5 1.5 1-.8 2-.8 3 .3L12 21l3-9.2c1-1.1 2-1.1 3-.3 1-1.5 2.5-2 4.5-1.5C21 7 18 6 15.5 6.5 15.5 5 15 4 14 3c-.5 2-1 3-2 3z"/>`,
+salamander:`<path d="M20 4c-6 0-8 3-8 6s-4 3-6 3c-2 0-3 2-3 4 2-1 4-1 6-1 4 0 7-2 8-5 1-3 3-4 3-7z"/><circle cx="17" cy="6.5" r="1" fill="#223"/>`,
+jelly:`<path d="M12 3a8 8 0 0 0-8 8h16a8 8 0 0 0-8-8z"/><path d="M6 13v8M10 13v6M14 13v8M18 13v6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>`,
+crystal:`<path d="M12 1.5l5 6v9l-5 6-5-6v-9z"/><path d="M12 1.5v21M7 7.5h10M7 16.5h10" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1"/>`,
+imp:`<path d="M3 2c3 0 5 2 6 4h6c1-2 3-4 6-4-1 3-1.5 5-3 6.5 1 6-2 13-6 13s-7-7-6-13C4.5 7.5 4 5 3 2z"/>${EYES.replace(/cy="11"/g,'cy="12"')}`,
+bee:`<ellipse cx="12" cy="14" rx="6" ry="7"/><path d="M6.5 12h11M6.5 16.5h11" stroke="#223" stroke-width="2"/><ellipse cx="7" cy="6" rx="4" ry="3" transform="rotate(-30 7 6)" opacity=".8"/><ellipse cx="17" cy="6" rx="4" ry="3" transform="rotate(30 17 6)" opacity=".8"/>`,
+chess:`<circle cx="12" cy="6.5" r="3.5"/><path d="M9.5 11h5l1 5h-7zM6.5 17h11l1 4.5h-13z"/>`,
+cone:`<path d="M12 2.5l5.5 15h-11z"/><rect x="3" y="18" width="18" height="3.5" rx="1"/><path d="M9.5 9h5M8.2 13h7.6" stroke="#223" stroke-width="1.6"/>`,
+comet:`<circle cx="17" cy="7" r="4.5"/><path d="M13 10L2 21M14.5 11.5L7 22M11 8L2 15" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>`,
+blackhole:`<circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="12" cy="12" r="4.5" fill="#0a0a1a"/>`,
+nebula:`<path d="M12 2c4 3 9 3 9 8s-5 5-4 9-6 3-9 1-7-2-5-7 0-6 4-8z"/><circle cx="9" cy="9" r="1.2" fill="rgba(0,0,0,.25)"/><circle cx="15" cy="14" r="1.6" fill="rgba(0,0,0,.25)"/>`,
+unicorn:`<path d="M12 1l1.5 5H10.5z"/><path d="M7 7l6-1 5 5-1 6-3 5h-5l-1-6-3-2z"/><circle cx="14" cy="11" r="1.2" fill="#223"/>`,
+shark:`<path d="M2 20c2-8 8-16 14-18-1 5 0 9 6 18z"/><path d="M2 21.5h20" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
+alien:`<path d="M12 2c5 0 8 4 8 8s-3 6-5 9l-3 3-3-3c-2-3-5-5-5-9s3-8 8-8z"/><ellipse cx="8.5" cy="10" rx="2.5" ry="1.5" transform="rotate(25 8.5 10)" fill="#223"/><ellipse cx="15.5" cy="10" rx="2.5" ry="1.5" transform="rotate(-25 15.5 10)" fill="#223"/>`,
+golem:`<path d="M5 21l-2-9 4-6h10l4 6-2 9z"/><rect x="7" y="10" width="3.5" height="2.5" fill="#223"/><rect x="13.5" y="10" width="3.5" height="2.5" fill="#223"/><path d="M9 17h6" stroke="#223" stroke-width="1.6"/>`
+};
+
+const ICON_TABLE=[
+// интерфейс
+['logo','drop','#6ee7ff','#0369a1','c'],
+['coin','coin','#ffd84d','#c97a00','c'],
+['energy','bolt','#ffe45c','#e08a00','c'],
+['level','star','#b58cff','#5b2fd1','c'],
+['tab_shop','cart','#4ade80','#15803d','c'],
+['tab_worlds','globe','#38bdf8','#1d4ed8','c'],
+['tab_locations','pin','#fb7185','#be123c','c'],
+['tab_portals','spiral','#a78bfa','#6d28d9','c'],
+['tab_pets','paw','#fbbf24','#d97706','c'],
+['tab_skins','drop','#f472b6','#be185d','c'],
+['tab_luck','wheel','#34d399','#0f766e','c'],
+['tab_inv','bag','#fb923c','#c2410c','c'],
+['tab_rebirth','cycle','#2dd4bf','#0e7490','c'],
+['tab_index','book','#60a5fa','#3730a3','c'],
+['up_tap','arrow','#5eead4','#0d9488','r'],
+['up_auto','gear','#94a3b8','#475569','r'],
+['up_battery','battery','#a3e635','#4d7c0f','r'],
+['refill','bolt','#fde047','#ca8a04','r'],
+['attack','sword','#f87171','#991b1b','c'],
+['search','magnifier','#38bdf8','#0369a1','c'],
+['trophy','trophy','#fde047','#b45309','c'],
+['lock','lock','#94a3b8','#334155','c'],
+['unlock','unlock','#4ade80','#166534','c'],
+['check','check','#4ade80','#15803d','c'],
+['question','question','#64748b','#1e293b','h'],
+['portal_green','spiral','#4ade80','#15803d','c'],
+['portal_purple','spiral','#c084fc','#6b21a8','c'],
+['portal_gold','spiral','#fde047','#b45309','c'],
+['chest','cube','#fb923c','#9a3412','r'],
+['spin','wheel','#34d399','#0f766e','c'],
+['mini_gear','gear','#94a3b8','#475569','c'],
+// миры
+['w0','tree','#4ade80','#166534','r'],
+['w1','sun','#fbbf24','#b45309','r'],
+['w2','snow','#7dd3fc','#0369a1','r'],
+['w3','rocket','#818cf8','#312e81','r'],
+['w4','volcano','#fb923c','#991b1b','r'],
+['w5','wave','#22d3ee','#1e40af','r'],
+['w6','cloud','#bae6fd','#3b82f6','r'],
+['w7','candy','#f9a8d4','#be185d','r'],
+['w8','ghost','#c4b5fd','#4c1d95','r'],
+['w9','spiral','#a855f7','#1e1b4b','r'],
+// боссы
+['b0','tree','#84cc16','#3f6212','s'],
+['b1','golem','#d6a35c','#78350f','s'],
+['b2','dragon','#7dd3fc','#1e40af','s'],
+['b3','alien','#818cf8','#1e1b4b','s'],
+['b4','flame','#f97316','#7f1d1d','s'],
+['b5','octo','#14b8a6','#134e4a','s'],
+['b6','bird','#93c5fd','#1d4ed8','s'],
+['b7','candy','#f472b6','#9d174d','s'],
+['b8','ghost','#a78bfa','#312e81','s'],
+['b9','spiral','#d946ef','#3b0764','s'],
+// локации
+['l0','tree','#4ade80','#166534','r'],
+['l1','gem','#67e8f9','#6d28d9','r'],
+['l2','volcano','#fb923c','#991b1b','r'],
+['l3','planet','#818cf8','#1e1b4b','r'],
+['l4','castle','#bae6fd','#0c4a6e','r'],
+['l5','spiral','#e879f9','#312e81','r'],
+// обычные питомцы
+['p_star','star','#fde047','#d97706','h'],
+['p_moon','cat','#94a3b8','#475569','h'],
+['p_alien','alien','#86efac','#15803d','h'],
+['p_dragon','dragon','#fb923c','#9a3412','h'],
+['p_ghost','ghost','#c4b5fd','#5b21b6','h'],
+['p_fox','fox','#fdba74','#c2410c','h'],
+['p_robot','robot','#cbd5e1','#475569','h'],
+['p_unicorn','unicorn','#f9a8d4','#7e22ce','h'],
+['p_octopus','octo','#c084fc','#6b21a8','h'],
+['p_phoenix','bird','#fde047','#dc2626','h'],
+['p_diamond','gem','#67e8f9','#0369a1','h'],
+['p_crown','crown','#fde047','#b45309','h'],
+['p_shark','shark','#7dd3fc','#1e3a8a','h'],
+['p_bear','bear','#d6a77a','#78350f','h'],
+['p_planet','planet','#fdba74','#9a3412','h'],
+['p_comet','comet','#a5f3fc','#2563eb','h'],
+['p_nebula','nebula','#f0abfc','#4c1d95','h'],
+['p_blackhole','blackhole','#6366f1','#0f0a2e','h'],
+['p_dimension_pet','eye','#f0abfc','#4338ca','h'],
+// питомцы локаций
+['forest_bunny','bunny','#bbf7d0','#16a34a','r'],
+['forest_fairy','fairy','#f0abfc','#86198f','r'],
+['forest_deer','deer','#d6a77a','#78350f','r'],
+['forest_owl','owl','#c4a77d','#5b4326','r'],
+['forest_treant','tree','#65a30d','#365314','r'],
+['crystal_bat','bat','#a5b4fc','#4338ca','r'],
+['crystal_fox','fox','#67e8f9','#0e7490','r'],
+['crystal_golem','crystal','#22d3ee','#1e3a8a','r'],
+['crystal_dragon','dragon','#a78bfa','#5b21b6','r'],
+['crystal_queen','crown','#f0abfc','#a21caf','r'],
+['lava_imp','imp','#f87171','#7f1d1d','r'],
+['lava_wolf','wolf','#fb923c','#7c2d12','r'],
+['lava_salamander','salamander','#fbbf24','#b91c1c','r'],
+['lava_titan','golem','#ef4444','#450a0a','r'],
+['lava_phoenix','bird','#fde047','#c2410c','r'],
+['space_bot','robot','#a5b4fc','#312e81','r'],
+['space_cat','cat','#c4b5fd','#4c1d95','r'],
+['space_jelly','jelly','#67e8f9','#6d28d9','r'],
+['space_guardian','shield','#60a5fa','#1e3a8a','r'],
+['space_emperor','crown','#fde047','#7c3aed','r'],
+['ice_penguin','penguin','#bae6fd','#0369a1','r'],
+['ice_wyvern','dragon','#7dd3fc','#1e3a8a','r'],
+['ice_spirit','snow','#e0f2fe','#0ea5e9','r'],
+['ice_giant','golem','#93c5fd','#1e40af','r'],
+['ice_queen','crown','#e0f2fe','#6366f1','r'],
+['eternity_eye','eye','#e879f9','#4c1d95','r'],
+['eternity_serpent','serpent','#34d399','#065f46','r'],
+['eternity_angel','angel','#fde68a','#c026d3','r'],
+['eternity_titan','planet','#a78bfa','#1e1b4b','r'],
+['eternity_god','blackhole','#f0abfc','#1e1b4b','r'],
+// предметы
+['epic_crystal','gem','#67e8f9','#7c3aed','h'],
+['epic_star','star','#fde047','#2563eb','h'],
+['legend_crown','crown','#fde047','#b45309','h'],
+['legend_sword','sword','#fbbf24','#991b1b','h'],
+['mythic_heart','heart','#f87171','#7f1d1d','h'],
+['mythic_eye','eye','#a78bfa','#0f172a','h'],
+['secret_key','key','#94a3b8','#1e293b','h'],
+['secret_cube','cube','#34d399','#134e4a','h'],
+['relic_hourglass','hourglass','#fcd34d','#92400e','h'],
+['relic_feather','feather','#e0f2fe','#38bdf8','h'],
+['artifact_orb','orb','#c084fc','#3b0764','h'],
+['artifact_book','book','#818cf8','#1e1b4b','h'],
+['amulet_moon','amulet','#cbd5e1','#4338ca','h'],
+['amulet_sun','sun','#fde047','#ea580c','h'],
+['ring_magic','ring','#f0abfc','#86198f','h'],
+['ring_void','spiral','#6366f1','#020617','h'],
+// скины
+['s0','drop','#65dff5','#0875b8','c'],
+['s1','heart','#ff9bd5','#c02687','c'],
+['s2','star','#ffe66d','#c58b08','c'],
+['s3','planet','#bd8cff','#5420a8','c'],
+['s4','bee','#ffd83d','#242424','c'],
+['s5','drop','#ff7777','#a90020','c'],
+['s6','fox','#ffb15c','#b84b13','c'],
+['s7','chess','#aeb7c8','#29344b','c'],
+['s8','cone','#ff9b31','#c2410c','c']
+];
+
+const ICONS={};
+ICON_TABLE.forEach(r=>{ICONS[r[0]]={g:r[1],a:r[2],b:r[3],s:r[4]};});
+
+const SHAPES={
+c:'<circle cx="24" cy="24" r="22"',
+h:'<polygon points="24,2 43,13 43,35 24,46 5,35 5,13"',
+r:'<rect x="3" y="3" width="42" height="42" rx="13"',
+s:'<path d="M24 2 L43 8 V24 C43 35 35 43 24 46 C13 43 5 35 5 24 V8 Z"'
+};
+
+function ic(key,size=24){
+const d=ICONS[key];
+if(!d)return '';
+const glyph=GLYPHS[d.g]||'';
+const id='g_'+key;
+return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">`+
+`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${d.a}"/><stop offset="1" stop-color="${d.b}"/></linearGradient></defs>`+
+`${SHAPES[d.s]||SHAPES.c} fill="url(#${id})" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>`+
+`<ellipse cx="19" cy="11" rx="11" ry="5" fill="#fff" opacity=".2"/>`+
+`<g transform="translate(10 10) scale(1.1667)" fill="#fff" stroke="rgba(0,0,0,.28)" stroke-width=".7" stroke-linejoin="round">${glyph}</g>`+
+`</svg>`;
+}
+
+/* ================= ИГРА ================= */
 const $=id=>document.getElementById(id);
 const SAVE_KEY='pechegor-save';
 const LOCATION_COUNT=6;
@@ -202,126 +446,127 @@ let s=loadGame();
 let activeTab='shop';
 
 const worlds=[
-{name:'Лес',icon:'🌲',desc:'Зелёные поляны и древние деревья.',cost:0,boss:'Древний древесник',bossIcon:'🌳',hp:100,reward:500,pet:'🦊'},
-{name:'Пустыня',icon:'🏜️',desc:'Песчаные бури и золотые тайны.',cost:1000,boss:'Песчаный голем',bossIcon:'🗿',hp:500,reward:2500,pet:'🐪'},
-{name:'Ледяной мир',icon:'❄️',desc:'Ледяные пещеры.',cost:5000,boss:'Ледяной дракон',bossIcon:'🐲',hp:2000,reward:10000,pet:'🐧'},
-{name:'Космос',icon:'🚀',desc:'Звёзды и далёкие планеты.',cost:15000,boss:'Звёздный титан',bossIcon:'👾',hp:8000,reward:30000,pet:'🪐'},
-{name:'Лавовый мир',icon:'🌋',desc:'Вулканы и огненные пещеры.',cost:40000,boss:'Повелитель лавы',bossIcon:'🔥',hp:30000,reward:80000,pet:'🐉'},
-{name:'Подводный мир',icon:'🌊',desc:'Коралловые города.',cost:100000,boss:'Морской левиафан',bossIcon:'🐙',hp:100000,reward:200000,pet:'🦈'},
-{name:'Облачный мир',icon:'☁️',desc:'Парящие острова.',cost:250000,boss:'Небесный страж',bossIcon:'🦅',hp:350000,reward:500000,pet:'🪽'},
-{name:'Мир конфет',icon:'🍬',desc:'Шоколадные горы и карамельные реки.',cost:600000,boss:'Король конфет',bossIcon:'🍭',hp:1000000,reward:1200000,pet:'🍡'},
-{name:'Мир призраков',icon:'👻',desc:'Призрачные замки.',cost:1500000,boss:'Король призраков',bossIcon:'👻',hp:3500000,reward:3000000,pet:'💀'},
-{name:'Секретное измерение',icon:'🌀',desc:'Скрытая реальность.',cost:5000000,boss:'Повелитель измерений',bossIcon:'🌀',hp:10000000,reward:10000000,pet:'🔮'}
+{name:'Лес',desc:'Зелёные поляны и древние деревья.',cost:0,boss:'Древний древесник',hp:100,reward:500},
+{name:'Пустыня',desc:'Песчаные бури и золотые тайны.',cost:1000,boss:'Песчаный голем',hp:500,reward:2500},
+{name:'Ледяной мир',desc:'Ледяные пещеры.',cost:5000,boss:'Ледяной дракон',hp:2000,reward:10000},
+{name:'Космос',desc:'Звёзды и далёкие планеты.',cost:15000,boss:'Звёздный титан',hp:8000,reward:30000},
+{name:'Лавовый мир',desc:'Вулканы и огненные пещеры.',cost:40000,boss:'Повелитель лавы',hp:30000,reward:80000},
+{name:'Подводный мир',desc:'Коралловые города.',cost:100000,boss:'Морской левиафан',hp:100000,reward:200000},
+{name:'Облачный мир',desc:'Парящие острова.',cost:250000,boss:'Небесный страж',hp:350000,reward:500000},
+{name:'Мир конфет',desc:'Шоколадные горы и карамельные реки.',cost:600000,boss:'Король конфет',hp:1000000,reward:1200000},
+{name:'Мир призраков',desc:'Призрачные замки.',cost:1500000,boss:'Король призраков',hp:3500000,reward:3000000},
+{name:'Секретное измерение',desc:'Скрытая реальность.',cost:5000000,boss:'Повелитель измерений',hp:10000000,reward:10000000}
 ];
 
 const locations=[
-{name:'Зелёная долина',icon:'🌲',desc:'Твоя первая локация. Здесь начинается большое приключение.',requiredRebirths:0},
-{name:'Кристальная долина',icon:'💎',desc:'Волшебная долина, наполненная сияющими кристаллами.',requiredRebirths:10},
-{name:'Огненные земли',icon:'🌋',desc:'Жаркая территория древних вулканов и потоков лавы.',requiredRebirths:20},
-{name:'Галактический порт',icon:'🌌',desc:'Космическая станция на краю бесконечной галактики.',requiredRebirths:30},
-{name:'Ледяная цитадель',icon:'🧊',desc:'Древняя крепость среди вечных снегов и ледяных гор.',requiredRebirths:40},
-{name:'Измерение вечности',icon:'🌀',desc:'Таинственное измерение, доступное лишь величайшим игрокам.',requiredRebirths:50}
+{name:'Зелёная долина',desc:'Твоя первая локация. Здесь начинается большое приключение.',requiredRebirths:0},
+{name:'Кристальная долина',desc:'Волшебная долина, наполненная сияющими кристаллами.',requiredRebirths:10},
+{name:'Огненные земли',desc:'Жаркая территория древних вулканов и потоков лавы.',requiredRebirths:20},
+{name:'Галактический порт',desc:'Космическая станция на краю бесконечной галактики.',requiredRebirths:30},
+{name:'Ледяная цитадель',desc:'Древняя крепость среди вечных снегов и ледяных гор.',requiredRebirths:40},
+{name:'Измерение вечности',desc:'Таинственное измерение, доступное лишь величайшим игрокам.',requiredRebirths:50}
 ];
 
 const locationPets=[
 [
-{id:'forest_bunny',name:'Лесной зайчик',emoji:'🐰',mult:2},
-{id:'forest_fairy',name:'Фея листьев',emoji:'🧚',mult:3},
-{id:'forest_deer',name:'Олень-хранитель',emoji:'🦌',mult:4},
-{id:'forest_owl',name:'Мудрая сова',emoji:'🦉',mult:5},
-{id:'forest_treant',name:'Древний энт',emoji:'🌳',mult:7}
+{id:'forest_bunny',name:'Лесной зайчик',mult:2},
+{id:'forest_fairy',name:'Фея листьев',mult:3},
+{id:'forest_deer',name:'Олень-хранитель',mult:4},
+{id:'forest_owl',name:'Мудрая сова',mult:5},
+{id:'forest_treant',name:'Древний энт',mult:7}
 ],
 [
-{id:'crystal_bat',name:'Кристальная летучая мышь',emoji:'🦇',mult:10},
-{id:'crystal_fox',name:'Алмазная лиса',emoji:'🦊',mult:12},
-{id:'crystal_golem',name:'Кристальный голем',emoji:'💠',mult:15},
-{id:'crystal_dragon',name:'Дракон самоцветов',emoji:'🐲',mult:18},
-{id:'crystal_queen',name:'Королева кристаллов',emoji:'👸',mult:22}
+{id:'crystal_bat',name:'Кристальная летучая мышь',mult:10},
+{id:'crystal_fox',name:'Алмазная лиса',mult:12},
+{id:'crystal_golem',name:'Кристальный голем',mult:15},
+{id:'crystal_dragon',name:'Дракон самоцветов',mult:18},
+{id:'crystal_queen',name:'Королева кристаллов',mult:22}
 ],
 [
-{id:'lava_imp',name:'Огненный бес',emoji:'😈',mult:25},
-{id:'lava_wolf',name:'Лавовый волк',emoji:'🐺',mult:30},
-{id:'lava_salamander',name:'Пламенная саламандра',emoji:'🦎',mult:35},
-{id:'lava_titan',name:'Магмовый титан',emoji:'🔥',mult:42},
-{id:'lava_phoenix',name:'Феникс вечного огня',emoji:'🦅',mult:50}
+{id:'lava_imp',name:'Огненный бес',mult:25},
+{id:'lava_wolf',name:'Лавовый волк',mult:30},
+{id:'lava_salamander',name:'Пламенная саламандра',mult:35},
+{id:'lava_titan',name:'Магмовый титан',mult:42},
+{id:'lava_phoenix',name:'Феникс вечного огня',mult:50}
 ],
 [
-{id:'space_bot',name:'Звёздный робот',emoji:'🤖',mult:60},
-{id:'space_cat',name:'Космический кот',emoji:'🐱',mult:70},
-{id:'space_jelly',name:'Галактическая медуза',emoji:'🪼',mult:85},
-{id:'space_guardian',name:'Страж галактики',emoji:'🛡️',mult:100},
-{id:'space_emperor',name:'Император звёзд',emoji:'👑',mult:120}
+{id:'space_bot',name:'Звёздный робот',mult:60},
+{id:'space_cat',name:'Космический кот',mult:70},
+{id:'space_jelly',name:'Галактическая медуза',mult:85},
+{id:'space_guardian',name:'Страж галактики',mult:100},
+{id:'space_emperor',name:'Император звёзд',mult:120}
 ],
 [
-{id:'ice_penguin',name:'Ледяной пингвин',emoji:'🐧',mult:140},
-{id:'ice_wyvern',name:'Снежный виверн',emoji:'🐉',mult:165},
-{id:'ice_spirit',name:'Дух метели',emoji:'❄️',mult:190},
-{id:'ice_giant',name:'Ледяной исполин',emoji:'🧊',mult:225},
-{id:'ice_queen',name:'Королева вечной зимы',emoji:'👑',mult:270}
+{id:'ice_penguin',name:'Ледяной пингвин',mult:140},
+{id:'ice_wyvern',name:'Снежный виверн',mult:165},
+{id:'ice_spirit',name:'Дух метели',mult:190},
+{id:'ice_giant',name:'Ледяной исполин',mult:225},
+{id:'ice_queen',name:'Королева вечной зимы',mult:270}
 ],
 [
-{id:'eternity_eye',name:'Око вечности',emoji:'👁️',mult:300},
-{id:'eternity_serpent',name:'Змей измерений',emoji:'🐍',mult:350},
-{id:'eternity_angel',name:'Ангел бесконечности',emoji:'😇',mult:420},
-{id:'eternity_titan',name:'Титан пространства',emoji:'🌠',mult:500},
-{id:'eternity_god',name:'Абсолют вечности',emoji:'🌌',mult:650}
+{id:'eternity_eye',name:'Око вечности',mult:300},
+{id:'eternity_serpent',name:'Змей измерений',mult:350},
+{id:'eternity_angel',name:'Ангел бесконечности',mult:420},
+{id:'eternity_titan',name:'Титан пространства',mult:500},
+{id:'eternity_god',name:'Абсолют вечности',mult:650}
 ]
 ];
 
 const pets=[
-{id:'star',name:'Звёздный малыш',emoji:'⭐',rarity:'Обычный',mult:1},
-{id:'moon',name:'Лунный котик',emoji:'🐈',rarity:'Редкий',mult:2},
-{id:'alien',name:'Пузырчатый пришелец',emoji:'👾',rarity:'Эпический',mult:4},
-{id:'dragon',name:'Космодракон',emoji:'🐉',rarity:'Легендарный',mult:8},
-{id:'ghost',name:'Секретная слизь',emoji:'👻',rarity:'Секретный',mult:15},
-{id:'fox',name:'Звёздная лисичка',emoji:'🦊',rarity:'Редкий',mult:3},
-{id:'robot',name:'Робот-помощник',emoji:'🤖',rarity:'Обычный',mult:1},
-{id:'unicorn',name:'Космический единорог',emoji:'🦄',rarity:'Эпический',mult:5},
-{id:'octopus',name:'Галактический осьминог',emoji:'🐙',rarity:'Редкий',mult:3},
-{id:'phoenix',name:'Золотой феникс',emoji:'🔥',rarity:'Легендарный',mult:10},
-{id:'diamond',name:'Алмазный малыш',emoji:'💎',rarity:'Эпический',mult:6},
-{id:'crown',name:'Королевская слизь',emoji:'👑',rarity:'Секретный',mult:20},
-{id:'shark',name:'Космическая акула',emoji:'🦈',rarity:'Редкий',mult:4},
-{id:'bear',name:'Медвежонок-комета',emoji:'🐻',rarity:'Обычный',mult:2},
-{id:'planet',name:'Живая планета',emoji:'🪐',rarity:'Легендарный',mult:12},
-{id:'comet',name:'Кометный король',emoji:'☄️',rarity:'Легендарный',mult:15},
-{id:'nebula',name:'Туманная слизь',emoji:'🌌',rarity:'Секретный',mult:25},
-{id:'blackhole',name:'Повелитель чёрной дыры',emoji:'🕳️',rarity:'Мифический',mult:35},
-{id:'dimension_pet',name:'Бог измерений',emoji:'🌌',rarity:'Божественный',mult:100}
+{id:'star',name:'Звёздный малыш',rarity:'Обычный',mult:1},
+{id:'moon',name:'Лунный котик',rarity:'Редкий',mult:2},
+{id:'alien',name:'Пузырчатый пришелец',rarity:'Эпический',mult:4},
+{id:'dragon',name:'Космодракон',rarity:'Легендарный',mult:8},
+{id:'ghost',name:'Секретная слизь',rarity:'Секретный',mult:15},
+{id:'fox',name:'Звёздная лисичка',rarity:'Редкий',mult:3},
+{id:'robot',name:'Робот-помощник',rarity:'Обычный',mult:1},
+{id:'unicorn',name:'Космический единорог',rarity:'Эпический',mult:5},
+{id:'octopus',name:'Галактический осьминог',rarity:'Редкий',mult:3},
+{id:'phoenix',name:'Золотой феникс',rarity:'Легендарный',mult:10},
+{id:'diamond',name:'Алмазный малыш',rarity:'Эпический',mult:6},
+{id:'crown',name:'Королевская слизь',rarity:'Секретный',mult:20},
+{id:'shark',name:'Космическая акула',rarity:'Редкий',mult:4},
+{id:'bear',name:'Медвежонок-комета',rarity:'Обычный',mult:2},
+{id:'planet',name:'Живая планета',rarity:'Легендарный',mult:12},
+{id:'comet',name:'Кометный король',rarity:'Легендарный',mult:15},
+{id:'nebula',name:'Туманная слизь',rarity:'Секретный',mult:25},
+{id:'blackhole',name:'Повелитель чёрной дыры',rarity:'Мифический',mult:35},
+{id:'dimension_pet',name:'Бог измерений',rarity:'Божественный',mult:100}
 ];
 
 const items=[
-{id:'epic_crystal',name:'Кристалл силы',icon:'💎',rarity:'Эпический',tap:.2,auto:0},
-{id:'epic_star',name:'Звезда удачи',icon:'🌟',rarity:'Эпический',tap:.1,auto:2},
-{id:'legend_crown',name:'Корона галактики',icon:'👑',rarity:'Легендарный',tap:.5,auto:0},
-{id:'legend_sword',name:'Меч кометы',icon:'⚔️',rarity:'Легендарный',tap:.25,auto:5},
-{id:'mythic_heart',name:'Сердце звезды',icon:'❤️‍🔥',rarity:'Мифический',tap:1,auto:0},
-{id:'mythic_eye',name:'Око бездны',icon:'🧿',rarity:'Мифический',tap:.5,auto:15},
-{id:'secret_key',name:'Ключ измерений',icon:'🗝️',rarity:'Секретный',tap:1.5,auto:0},
-{id:'secret_cube',name:'Тайный куб',icon:'🧊',rarity:'Секретный',tap:0,auto:50},
-{id:'relic_hourglass',name:'Песочные часы времени',icon:'⌛',rarity:'Реликвия',tap:.3,auto:10},
-{id:'relic_feather',name:'Перышко вечности',icon:'🪶',rarity:'Реликвия',tap:.75,auto:0},
-{id:'artifact_orb',name:'Сфера миров',icon:'🔮',rarity:'Артефакт',tap:2,auto:0},
-{id:'artifact_book',name:'Книга космоса',icon:'📖',rarity:'Артефакт',tap:0,auto:100},
-{id:'amulet_moon',name:'Лунный амулет',icon:'📿',rarity:'Амулет',tap:.4,auto:20},
-{id:'amulet_sun',name:'Амулет солнца',icon:'☀️',rarity:'Амулет',tap:1,auto:0},
-{id:'ring_magic',name:'Кольцо магии',icon:'💍',rarity:'Магическое кольцо',tap:.6,auto:25},
-{id:'ring_void',name:'Кольцо пустоты',icon:'🌀',rarity:'Магическое кольцо',tap:0,auto:300}
+{id:'epic_crystal',name:'Кристалл силы',rarity:'Эпический',tap:.2,auto:0},
+{id:'epic_star',name:'Звезда удачи',rarity:'Эпический',tap:.1,auto:2},
+{id:'legend_crown',name:'Корона галактики',rarity:'Легендарный',tap:.5,auto:0},
+{id:'legend_sword',name:'Меч кометы',rarity:'Легендарный',tap:.25,auto:5},
+{id:'mythic_heart',name:'Сердце звезды',rarity:'Мифический',tap:1,auto:0},
+{id:'mythic_eye',name:'Око бездны',rarity:'Мифический',tap:.5,auto:15},
+{id:'secret_key',name:'Ключ измерений',rarity:'Секретный',tap:1.5,auto:0},
+{id:'secret_cube',name:'Тайный куб',rarity:'Секретный',tap:0,auto:50},
+{id:'relic_hourglass',name:'Песочные часы времени',rarity:'Реликвия',tap:.3,auto:10},
+{id:'relic_feather',name:'Перышко вечности',rarity:'Реликвия',tap:.75,auto:0},
+{id:'artifact_orb',name:'Сфера миров',rarity:'Артефакт',tap:2,auto:0},
+{id:'artifact_book',name:'Книга космоса',rarity:'Артефакт',tap:0,auto:100},
+{id:'amulet_moon',name:'Лунный амулет',rarity:'Амулет',tap:.4,auto:20},
+{id:'amulet_sun',name:'Амулет солнца',rarity:'Амулет',tap:1,auto:0},
+{id:'ring_magic',name:'Кольцо магии',rarity:'Магическое кольцо',tap:.6,auto:25},
+{id:'ring_void',name:'Кольцо пустоты',rarity:'Магическое кольцо',tap:0,auto:300}
 ];
 
 const skins=[
-{name:'Голубая слизь',emoji:'🩵',bg:'radial-gradient(at 30% 20%,#fff,#65dff5 40%,#0875b8)',glow:'#43dfff'},
-{name:'Розовая слизь',emoji:'🩷',bg:'radial-gradient(at 30% 20%,#fff,#ff9bd5 40%,#c02687)',glow:'#ff72cb'},
-{name:'Золотая слизь',emoji:'💛',bg:'radial-gradient(at 30% 20%,#fff,#ffe66d 40%,#c58b08)',glow:'#ffdc55'},
-{name:'Галактическая слизь',emoji:'💜',bg:'radial-gradient(at 30% 20%,#fff,#bd8cff 40%,#5420a8)',glow:'#b77aff'},
-{name:'Пчёлка',emoji:'🐝',bg:'repeating-linear-gradient(90deg,#ffd83d 0 35px,#242424 35px 65px)',glow:'#ffdf45'},
-{name:'Красная слизь',emoji:'🔴',bg:'radial-gradient(at 30% 20%,#fff,#ff7777 40%,#a90020)',glow:'#ff4d65'},
-{name:'Лиса',emoji:'🦊',bg:'radial-gradient(at 30% 20%,#fff,#ffb15c 40%,#b84b13)',glow:'#ff963d'},
-{name:'Шахматы',emoji:'♟️',bg:'radial-gradient(at 30% 20%,#fff,#aeb7c8 40%,#29344b)',glow:'#b7c5df'},
-{name:'Конус',emoji:'🚧',bg:'repeating-linear-gradient(135deg,#ff9b31 0 25px,#fff 25px 48px)',glow:'#ff9b31'}
+{name:'Голубая слизь',bg:'radial-gradient(at 30% 20%,#fff,#65dff5 40%,#0875b8)',glow:'#43dfff'},
+{name:'Розовая слизь',bg:'radial-gradient(at 30% 20%,#fff,#ff9bd5 40%,#c02687)',glow:'#ff72cb'},
+{name:'Золотая слизь',bg:'radial-gradient(at 30% 20%,#fff,#ffe66d 40%,#c58b08)',glow:'#ffdc55'},
+{name:'Галактическая слизь',bg:'radial-gradient(at 30% 20%,#fff,#bd8cff 40%,#5420a8)',glow:'#b77aff'},
+{name:'Пчёлка',bg:'repeating-linear-gradient(90deg,#ffd83d 0 35px,#242424 35px 65px)',glow:'#ffdf45'},
+{name:'Красная слизь',bg:'radial-gradient(at 30% 20%,#fff,#ff7777 40%,#a90020)',glow:'#ff4d65'},
+{name:'Лиса',bg:'radial-gradient(at 30% 20%,#fff,#ffb15c 40%,#b84b13)',glow:'#ff963d'},
+{name:'Шахматы',bg:'radial-gradient(at 30% 20%,#fff,#aeb7c8 40%,#29344b)',glow:'#b7c5df'},
+{name:'Конус',bg:'repeating-linear-gradient(135deg,#ff9b31 0 25px,#fff 25px 48px)',glow:'#ff9b31'}
 ];
 
 const fmt=n=>Math.floor(n).toLocaleString('ru-RU');
+const COIN=()=>ic('coin',16);
 const petLevel=id=>Math.max(1,Math.min(5,Number(s.petLevels[id])||1));
 const equippedItems=()=>s.itemsEquipped.map(id=>items.find(x=>x.id===id)).filter(Boolean);
 
@@ -375,7 +620,7 @@ catch(e){console.warn('Не удалось сохранить игру:',e);}
 
 function updateSkinVisual(){
 const skin=skins[s.skin]||skins[0];
-$('skinBadge').textContent=skin.emoji;
+$('skinBadge').innerHTML=ic('s'+s.skin,42);
 $('slime').style.background=skin.bg;
 $('slime').style.boxShadow='0 0 40px '+skin.glow;
 }
@@ -389,8 +634,8 @@ $('level').textContent=s.level;
 $('perTap').textContent='За нажатие: '+fmt(s.tapPower*multiplier());
 $('bonusText').textContent='Множитель: x'+multiplier().toFixed(2)+' | Перерождений: '+s.rebirths;
 $('rank').textContent=s.level>=100?'Легенда':s.level>=50?'Мастер':s.level>=20?'Опытный игрок':'Новичок';
-$('worldLabel').textContent=currentWorld().icon+' '+currentWorld().name;
-$('locationLabel').textContent='📍 '+currentLocation().icon+' '+currentLocation().name;
+$('worldLabel').innerHTML=ic('w'+s.currentWorld,24)+' '+currentWorld().name;
+$('locationLabel').innerHTML=ic('l'+s.currentLocation,24)+' '+currentLocation().name;
 
 updateSkinVisual();
 
@@ -458,13 +703,8 @@ update();
 return true;
 }
 
-/* НОВАЯ СТОИМОСТЬ ПОИСКА ПИТОМЦЕВ:
-   Локация 1 — 50 000
-   Локация 2 — 100 000
-   Локация 3 — 200 000
-   Локация 4 — 400 000
-   Локация 5 — 800 000
-   Локация 6 — 1 600 000 */
+/* Стоимость поиска питомцев локации:
+   Локация 1 — 50 000, 2 — 100 000, 3 — 200 000, 4 — 400 000, 5 — 800 000, 6 — 1 600 000 */
 function locationPetCost(locationIndex,ownedCount){
 return 50000*Math.pow(2,locationIndex);
 }
@@ -475,7 +715,7 @@ return group.map(pet=>{
 const owned=s.locationPetsOwned.includes(pet.id);
 return `
 <div class="location-pet ${owned?'owned':'locked'}">
-<div class="big">${owned?pet.emoji:'❔'}</div>
+<div class="big">${owned?ic(pet.id,44):ic('question',44)}</div>
 <strong>${owned?pet.name:'Неизвестный питомец'}</strong>
 <small>${owned?'Получен':'Ещё не найден'}</small>
 <small class="pet-power">${owned?'Бонус: +'+pet.mult+'%':'Сила: '+pet.mult+'%'}</small>
@@ -492,25 +732,25 @@ const autoCost=Math.floor(100*Math.pow(1.8,s.auto));
 const batteryCost=Math.floor(150*Math.pow(1.6,s.batteryUpgrades));
 
 c.innerHTML=`
-<h2>🛒 Магазин</h2>
-<div class="item"><div class="desc"><strong>👆 Сила нажатия</strong><small>Увеличивает монеты за клик.</small></div><strong>${fmt(tapCost)} 💰</strong><button class="action" data-action="tapUpgrade">Улучшить</button></div>
-<div class="item"><div class="desc"><strong>🤖 Автокликер</strong><small>Даёт дополнительные монеты каждую секунду.</small></div><strong>${fmt(autoCost)} 💰</strong><button class="action" data-action="autoUpgrade">Купить</button></div>
-<div class="item"><div class="desc"><strong>🔋 Батарея</strong><small>Увеличивает максимальную энергию на 25.</small></div><strong>${fmt(batteryCost)} 💰</strong><button class="action" data-action="batteryUpgrade">Улучшить</button></div>
-<div class="item"><div class="desc"><strong>⚡ Восстановить энергию</strong><small>Полностью восстанавливает энергию.</small></div><strong>5000 💰</strong><button class="action" data-action="refill">Восстановить</button></div>`;
+<h2>${ic('tab_shop',28)} Магазин</h2>
+<div class="item">${ic('up_tap',36)}<div class="desc"><strong>Сила нажатия</strong><small>Увеличивает монеты за клик.</small></div><span class="price">${fmt(tapCost)} ${COIN()}</span><button class="action" data-action="tapUpgrade">Улучшить</button></div>
+<div class="item">${ic('up_auto',36)}<div class="desc"><strong>Автокликер</strong><small>Даёт дополнительные монеты каждую секунду.</small></div><span class="price">${fmt(autoCost)} ${COIN()}</span><button class="action" data-action="autoUpgrade">Купить</button></div>
+<div class="item">${ic('up_battery',36)}<div class="desc"><strong>Батарея</strong><small>Увеличивает максимальную энергию на 25.</small></div><span class="price">${fmt(batteryCost)} ${COIN()}</span><button class="action" data-action="batteryUpgrade">Улучшить</button></div>
+<div class="item">${ic('refill',36)}<div class="desc"><strong>Восстановить энергию</strong><small>Полностью восстанавливает энергию.</small></div><span class="price">5000 ${COIN()}</span><button class="action" data-action="refill">Восстановить</button></div>`;
 }
 
 else if(activeTab==='worlds'){
-let html='<h2>🌍 Миры</h2>';
+let html=`<h2>${ic('tab_worlds',28)} Миры</h2>`;
 worlds.forEach((w,i)=>{
 const unlocked=s.unlockedWorlds.includes(i);
 const defeated=s.bossesDefeated.includes(i);
 html+=`
 <div class="world-card ${s.currentWorld===i?'selected':''}">
-<strong>${w.icon} ${w.name}</strong><p class="muted">${w.desc}</p>
-<p>Босс: ${w.boss}</p><p>Награда: ${fmt(w.reward)} 💰</p>
-<p>${defeated?'✅ Босс побеждён':unlocked?'🔓 Открыт':'🔒 Закрыт'}</p>
+<div class="row">${ic('w'+i,40)}<strong>${w.name}</strong></div><p class="muted">${w.desc}</p>
+<p>Босс: ${w.boss}</p><p class="row">Награда: ${fmt(w.reward)} ${COIN()}</p>
+<p class="stl">${defeated?ic('trophy',20)+' Босс побеждён':unlocked?ic('unlock',20)+' Открыт':ic('lock',20)+' Закрыт'}</p>
 ${unlocked?`<button class="action" data-action="selectWorld" data-id="${i}">Выбрать мир</button>`:
-`<p>Цена открытия: ${fmt(w.cost)} 💰</p><button class="action" data-action="unlockWorld" data-id="${i}" ${!s.bossesDefeated.includes(i-1)?'disabled':''}>Открыть</button>`}
+`<p class="row">Цена открытия: ${fmt(w.cost)} ${COIN()}</p><button class="action" data-action="unlockWorld" data-id="${i}" ${!s.bossesDefeated.includes(i-1)?'disabled':''}>Открыть</button>`}
 </div>`;
 });
 
@@ -520,10 +760,10 @@ const defeated=s.bossesDefeated.includes(s.currentWorld);
 
 html+=`
 <div class="boss">
-<div class="boss-icon">${w.bossIcon}</div><h3>${w.boss}</h3>
+<div class="boss-icon">${ic('b'+s.currentWorld,76)}</div><h3>${w.boss}</h3>
 <p>Здоровье: ${fmt(defeated?0:hp)} / ${fmt(w.hp)}</p>
 <div class="boss-health"><span style="width:${defeated?0:Math.max(0,hp/w.hp*100)}%"></span></div>
-${defeated?'<p>🏆 Этот босс уже побеждён!</p>':'<button class="action" data-action="attackBoss">⚔️ Атаковать босса</button>'}
+${defeated?`<p class="stl" style="justify-content:center">${ic('trophy',22)} Этот босс уже побеждён!</p>`:`<button class="action" data-action="attackBoss">${ic('attack',22)} Атаковать босса</button>`}
 </div>`;
 c.innerHTML=html;
 }
@@ -536,19 +776,19 @@ const cost=locationPetCost(s.currentLocation,ownedCount);
 const allFound=ownedCount===group.length;
 
 let html=`
-<h2>📍 Локации</h2>
+<h2>${ic('tab_locations',28)} Локации</h2>
 <p class="muted">В каждой локации живут пять уникальных питомцев. Чем дальше ты продвигаешься, тем сильнее они становятся.</p>
 <div class="portal">
-<h3>${location.icon} ${location.name}</h3>
+<h3>${ic('l'+s.currentLocation,32)} ${location.name}</h3>
 <p>${location.desc}</p>
 <p>Собрано питомцев: <strong>${ownedCount}/5</strong></p>
 <div class="progress"><span style="width:${ownedCount/5*100}%"></span></div>
-<h3>🐾 Питомцы этой локации</h3>
+<h3>${ic('tab_pets',24)} Питомцы этой локации</h3>
 <div class="location-pets">${renderLocationPets(s.currentLocation)}</div>
 ${allFound?
-'<p class="location-status">🏆 Все пять питомцев этой локации собраны!</p>':
-`<p>Стоимость поиска следующего питомца: <strong>${fmt(cost)} 💰</strong></p>
-<button class="action" data-action="findLocationPet">🔎 Найти питомца</button>`}
+`<p class="location-status">${ic('trophy',22)} Все пять питомцев этой локации собраны!</p>`:
+`<p class="row">Стоимость поиска следующего питомца: <strong>${fmt(cost)}</strong> ${COIN()}</p>
+<button class="action" data-action="findLocationPet">${ic('search',22)} Найти питомца</button>`}
 </div>
 <h3>Все локации</h3>`;
 
@@ -559,11 +799,11 @@ const found=locationPets[i].filter(p=>s.locationPetsOwned.includes(p.id)).length
 
 html+=`
 <div class="location-card ${selected?'selected':''} ${unlocked?'':'locked'}">
-<div class="location-icon">${unlocked?loc.icon:'🔒'}</div>
+<div class="location-icon">${unlocked?ic('l'+i,44):ic('lock',44)}</div>
 <strong>${loc.name}</strong>
 <p class="muted">${loc.desc}</p>
 <p>Требуется перерождений: <strong>${loc.requiredRebirths}</strong></p>
-<p class="location-status">${selected?'📍 Текущая локация':unlocked?'✅ Открыта':'🔒 Закрыта'}</p>
+<p class="location-status">${selected?ic('tab_locations',20)+' Текущая локация':unlocked?ic('check',20)+' Открыта':ic('lock',20)+' Закрыта'}</p>
 <p>Питомцы: ${found}/5</p>
 ${unlocked?
 `<button class="action" data-action="selectLocation" data-id="${i}" ${selected?'disabled':''}>${selected?'Выбрана':'Перейти'}</button>`:
@@ -576,37 +816,37 @@ c.innerHTML=html;
 
 else if(activeTab==='portals'){
 c.innerHTML=`
-<h2>🌀 Порталы</h2><p class="muted">Открывай порталы и получай случайных питомцев.</p>
-<div class="portal"><h3>🟢 Зелёный портал</h3><p>Стоимость: 100 монет</p><button class="action" data-action="portal" data-type="green">Открыть</button></div>
-<div class="portal"><h3>🟣 Фиолетовый портал</h3><p>Стоимость: 500 монет</p><button class="action" data-action="portal" data-type="purple">Открыть</button></div>
-<div class="portal"><h3>🟡 Золотой портал</h3><p>Стоимость: 2000 монет</p><button class="action" data-action="portal" data-type="gold">Открыть</button></div>`;
+<h2>${ic('tab_portals',28)} Порталы</h2><p class="muted">Открывай порталы и получай случайных питомцев.</p>
+<div class="portal"><h3>${ic('portal_green',32)} Зелёный портал</h3><p class="row">Стоимость: 100 ${COIN()}</p><button class="action" data-action="portal" data-type="green">Открыть</button></div>
+<div class="portal"><h3>${ic('portal_purple',32)} Фиолетовый портал</h3><p class="row">Стоимость: 500 ${COIN()}</p><button class="action" data-action="portal" data-type="purple">Открыть</button></div>
+<div class="portal"><h3>${ic('portal_gold',32)} Золотой портал</h3><p class="row">Стоимость: 2000 ${COIN()}</p><button class="action" data-action="portal" data-type="gold">Открыть</button></div>`;
 }
 
 else if(activeTab==='pets'){
-let html=`<h2>🐾 Питомцы</h2><p>Экипировано: ${s.equipped.length}/5</p><div class="petgrid">`;
+let html=`<h2>${ic('tab_pets',28)} Питомцы</h2><p>Экипировано: ${s.equipped.length}/5</p><div class="petgrid">`;
 pets.forEach(p=>{
 const owned=s.owned.includes(p.id);
 const equipped=s.equipped.includes(p.id);
 const lvl=petLevel(p.id);
 html+=`
-<div class="petcard"><div class="big">${p.emoji}</div><strong>${p.name}</strong>
+<div class="petcard"><div class="big">${ic('p_'+p.id,48)}</div><strong>${p.name}</strong>
 <small>${p.rarity}</small><small>Множитель: +${p.mult}%</small>
 ${owned?`<small>Уровень: ${lvl}/5</small><button class="action" data-action="equipPet" data-id="${p.id}">${equipped?'Снять':'Экипировать'}</button>
-${lvl<5?`<button class="action" data-action="upgradePet" data-id="${p.id}">Улучшить (${fmt(lvl*500)} 💰)</button>`:''}`:'<small>Не получен</small>'}
+${lvl<5?`<button class="action" data-action="upgradePet" data-id="${p.id}">Улучшить (${fmt(lvl*500)} ${COIN()})</button>`:''}`:'<small>Не получен</small>'}
 </div>`;
 });
 html+='</div>';
 
 const locationOwned=s.locationPetsOwned.length;
 const locationTotal=locationPets.reduce((sum,group)=>sum+group.length,0);
-html+=`<h2>📍 Питомцы локаций</h2><p>Собрано: ${locationOwned}/${locationTotal}</p>
+html+=`<h2>${ic('tab_locations',28)} Питомцы локаций</h2><p>Собрано: ${locationOwned}/${locationTotal}</p>
 <p class="muted">Питомцы локаций автоматически дают бонус к множителю.</p>`;
 
 locationPets.forEach((group,index)=>{
-html+=`<h3>${locations[index].icon} ${locations[index].name}</h3><div class="petgrid">`;
+html+=`<h3>${ic('l'+index,26)} ${locations[index].name}</h3><div class="petgrid">`;
 group.forEach(p=>{
 const owned=s.locationPetsOwned.includes(p.id);
-html+=`<div class="petcard"><div class="big">${owned?p.emoji:'❔'}</div>
+html+=`<div class="petcard"><div class="big">${owned?ic(p.id,48):ic('question',48)}</div>
 <strong>${owned?p.name:'Неизвестный питомец'}</strong>
 <small>${owned?'Получен':'Не найден'}</small>
 <small>${owned?'Бонус: +'+p.mult+'%':'Сила: '+p.mult+'%'}</small></div>`;
@@ -618,32 +858,33 @@ c.innerHTML=html;
 }
 
 else if(activeTab==='skins'){
-let html='<h2>🎨 Скины</h2><p class="muted">Выбери внешний вид своей слизи. Купленные скины сохраняются.</p>';
+let html=`<h2>${ic('tab_skins',28)} Скины</h2><p class="muted">Выбери внешний вид своей слизи. Купленные скины сохраняются.</p>`;
 skins.forEach((skin,i)=>{
 const owned=s.ownedSkins.includes(i);
 html+=`
 <div class="item">
-<div class="desc"><strong>${skin.emoji} ${skin.name}</strong>${s.skin===i?'<small>Сейчас выбран</small>':''}</div>
+${ic('s'+i,38)}
+<div class="desc"><strong>${skin.name}</strong>${s.skin===i?'<small>Сейчас выбран</small>':''}</div>
 ${owned?`<button class="action" data-action="selectSkin" data-id="${i}" ${s.skin===i?'disabled':''}>${s.skin===i?'Выбран':'Выбрать'}</button>`:
-`<strong>1000 💰</strong><button class="action" data-action="buySkin" data-id="${i}">Купить</button>`}
+`<span class="price">1000 ${COIN()}</span><button class="action" data-action="buySkin" data-id="${i}">Купить</button>`}
 </div>`;
 });
 c.innerHTML=html;
 }
 
 else if(activeTab==='luck'){
-c.innerHTML=`<h2>🎡 Колесо удачи</h2><p>Стоимость одного вращения: 2500 монет.</p><p class="muted">Попробуй получить большой приз!</p><button class="action" data-action="spin">🎡 Крутить колесо</button>`;
+c.innerHTML=`<h2>${ic('spin',32)} Колесо удачи</h2><p class="row">Стоимость одного вращения: 2500 ${COIN()}</p><p class="muted">Попробуй получить большой приз!</p><button class="action" data-action="spin">${ic('spin',22)} Крутить колесо</button>`;
 }
 
 else if(activeTab==='inventory'){
-let html=`<h2>🎒 Инвентарь</h2><p>Экипировано предметов: ${s.itemsEquipped.length}/8</p><button class="action" data-action="chest">🎁 Купить сундук (1500 💰)</button>`;
+let html=`<h2>${ic('tab_inv',28)} Инвентарь</h2><p>Экипировано предметов: ${s.itemsEquipped.length}/8</p><button class="action" data-action="chest">${ic('chest',22)} Купить сундук (1500 ${COIN()})</button>`;
 if(!s.itemsOwned.length)html+='<p class="muted">У тебя пока нет предметов.</p>';
 s.itemsOwned.forEach(id=>{
 const item=items.find(x=>x.id===id);
 if(!item)return;
 const equipped=s.itemsEquipped.includes(id);
 html+=`
-<div class="item"><div class="desc"><strong>${item.icon} ${item.name}</strong>
+<div class="item">${ic(item.id,40)}<div class="desc"><strong>${item.name}</strong>
 <small>${item.rarity}</small><small>Бонус к нажатию: +${item.tap}</small><small>Автодоход: +${item.auto}</small></div>
 <button class="action" data-action="equipItem" data-id="${id}">${equipped?'Снять':'Экипировать'}</button></div>`;
 });
@@ -656,51 +897,52 @@ const worldsReady=allWorldsUnlocked();
 const petsReady=allPetsCollected();
 const coinsReady=s.coins>=cost;
 const canRebirth=worldsReady&&petsReady&&coinsReady;
+const mark=ok=>ok?ic('check',20):ic('lock',20);
 
 c.innerHTML=`
-<h2>♻️ Перерождение</h2>
+<h2>${ic('tab_rebirth',28)} Перерождение</h2>
 <div class="portal">
-<h3>✨ Перерождение</h3>
+<h3>${ic('tab_rebirth',26)} Перерождение</h3>
 <p>Стоимость: <strong>${fmt(cost)} монет</strong></p>
 <p>Твоих перерождений: <strong>${s.rebirths}</strong></p>
 <p>Постоянный бонус: <strong>+${s.rebirths*100}%</strong></p>
-<h3>📋 Условия перерождения</h3>
-<p>${worldsReady?'✅':'🔒'} Все миры открыты: ${s.unlockedWorlds.filter(i=>worlds[i]).length}/${worlds.length}</p>
-<p>${petsReady?'✅':'🔒'} Все обычные питомцы собраны: ${pets.filter(p=>s.owned.includes(p.id)).length}/${pets.length}</p>
-<p>${coinsReady?'✅':'🔒'} Есть 5 000 000 монет: ${fmt(s.coins)} / 5 000 000</p>
+<h3>Условия перерождения</h3>
+<p class="stl">${mark(worldsReady)} Все миры открыты: ${s.unlockedWorlds.filter(i=>worlds[i]).length}/${worlds.length}</p>
+<p class="stl">${mark(petsReady)} Все обычные питомцы собраны: ${pets.filter(p=>s.owned.includes(p.id)).length}/${pets.length}</p>
+<p class="stl">${mark(coinsReady)} Есть 5 000 000 монет: ${fmt(s.coins)} / 5 000 000</p>
 <p>После перерождения сбросятся:</p>
-<ul>
-<li>💰 Монеты, энергия и уровень.</li>
-<li>🛒 Все улучшения.</li>
-<li>🐾 Обычные питомцы и их уровни.</li>
-<li>🌍 Все открытые миры.</li>
-<li>👹 Все победы над боссами.</li>
-<li>🎒 Все предметы и экипировка.</li>
-<li>🎨 Все открытые скины.</li>
+<ul class="rb">
+<li>${ic('coin',18)} Монеты, энергия и уровень.</li>
+<li>${ic('tab_shop',18)} Все улучшения.</li>
+<li>${ic('tab_pets',18)} Обычные питомцы и их уровни.</li>
+<li>${ic('tab_worlds',18)} Все открытые миры.</li>
+<li>${ic('attack',18)} Все победы над боссами.</li>
+<li>${ic('tab_inv',18)} Все предметы и экипировка.</li>
+<li>${ic('tab_skins',18)} Все открытые скины.</li>
 </ul>
 <p><strong>Останутся перерождения, бонус и все открытые локации с их питомцами!</strong></p>
-<button class="action" data-action="rebirth" ${canRebirth?'':'disabled'}>♻️ Переродиться</button>
-${!worldsReady?'<p class="muted">🔒 Сначала открой все 10 миров.</p>':''}
-${!petsReady?'<p class="muted">🔒 Сначала собери всех 19 обычных питомцев.</p>':''}
-${!coinsReady?'<p class="muted">🔒 Нужно ещё '+fmt(cost-s.coins)+' монет.</p>':''}
+<button class="action" data-action="rebirth" ${canRebirth?'':'disabled'}>${ic('tab_rebirth',22)} Переродиться</button>
+${!worldsReady?`<p class="muted stl">${ic('lock',16)} Сначала открой все 10 миров.</p>`:''}
+${!petsReady?`<p class="muted stl">${ic('lock',16)} Сначала собери всех 19 обычных питомцев.</p>`:''}
+${!coinsReady?`<p class="muted stl">${ic('lock',16)} Нужно ещё ${fmt(cost-s.coins)} монет.</p>`:''}
 </div>`;
 }
 
 else if(activeTab==='index'){
-let html=`<h2>📖 Индекс обычных питомцев</h2><p>Собрано: ${s.owned.filter(id=>pets.some(p=>p.id===id)).length} / ${pets.length}</p>
+let html=`<h2>${ic('tab_index',28)} Индекс обычных питомцев</h2><p>Собрано: ${s.owned.filter(id=>pets.some(p=>p.id===id)).length} / ${pets.length}</p>
 <div class="progress"><span style="width:${pets.filter(p=>s.owned.includes(p.id)).length/pets.length*100}%"></span></div><div class="petgrid">`;
 pets.forEach(p=>{
 const owned=s.owned.includes(p.id);
-html+=`<div class="petcard"><div class="big">${owned?p.emoji:'❔'}</div><strong>${owned?p.name:'Неизвестный питомец'}</strong><small>${owned?p.rarity:'Ещё не найден'}</small></div>`;
+html+=`<div class="petcard"><div class="big">${owned?ic('p_'+p.id,48):ic('question',48)}</div><strong>${owned?p.name:'Неизвестный питомец'}</strong><small>${owned?p.rarity:'Ещё не найден'}</small></div>`;
 });
-html+='</div><h2>📍 Индекс питомцев локаций</h2>';
+html+=`</div><h2>${ic('tab_locations',28)} Индекс питомцев локаций</h2>`;
 
 locationPets.forEach((group,index)=>{
 const found=group.filter(p=>s.locationPetsOwned.includes(p.id)).length;
-html+=`<h3>${locations[index].icon} ${locations[index].name} — ${found}/5</h3><div class="petgrid">`;
+html+=`<h3>${ic('l'+index,26)} ${locations[index].name} — ${found}/5</h3><div class="petgrid">`;
 group.forEach(p=>{
 const owned=s.locationPetsOwned.includes(p.id);
-html+=`<div class="petcard"><div class="big">${owned?p.emoji:'❔'}</div>
+html+=`<div class="petcard"><div class="big">${owned?ic(p.id,48):ic('question',48)}</div>
 <strong>${owned?p.name:'Неизвестный питомец'}</strong>
 <small>${owned?'Бонус: +'+p.mult+'%':'Ещё не найден'}</small></div>`;
 });
@@ -725,7 +967,7 @@ return;
 const pet=pets.find(p=>p.id===id);
 if(!pet)return;
 s.owned.push(id);
-alert('🎉 Получен питомец: '+pet.emoji+' '+pet.name);
+alert('Получен питомец: '+pet.name);
 }
 
 function findLocationPet(){
@@ -734,7 +976,7 @@ const group=locationPets[index]||[];
 const available=group.filter(p=>!s.locationPetsOwned.includes(p.id));
 
 if(!available.length){
-alert('🏆 Ты уже собрал всех пяти питомцев этой локации!');
+alert('Ты уже собрал всех пятерых питомцев этой локации!');
 return;
 }
 
@@ -753,8 +995,8 @@ s.locationPetsOwned.push(pet.id);
 update();
 
 alert(
-'🎉 Новый питомец!\n\n'+
-pet.emoji+' '+pet.name+'\n'+
+'Новый питомец!\n\n'+
+pet.name+'\n'+
 'Локация: '+locations[index].name+'\n'+
 'Сила питомца: +'+pet.mult+'%\n\n'+
 'Бонус добавлен к твоему множителю!'
@@ -765,12 +1007,12 @@ function doRebirth(){
 const cost=5000000;
 
 if(!allWorldsUnlocked()){
-alert('🔒 Для перерождения нужно открыть все 10 миров!');
+alert('Для перерождения нужно открыть все 10 миров!');
 return;
 }
 
 if(!allPetsCollected()){
-alert('🔒 Для перерождения нужно собрать всех 19 питомцев!');
+alert('Для перерождения нужно собрать всех 19 питомцев!');
 return;
 }
 
@@ -818,13 +1060,13 @@ let locationMessage='';
 
 if(newlyUnlockedLocations.length){
 locationMessage=
-'\n\n📍 Новая локация открыта: '+
-newlyUnlockedLocations.map(location=>location.icon+' '+location.name).join(', ')+
+'\n\nНовая локация открыта: '+
+newlyUnlockedLocations.map(location=>location.name).join(', ')+
 '\nТы автоматически перемещён в неё!';
 }
 
 alert(
-'♻️ Перерождение выполнено!\n\n'+
+'Перерождение выполнено!\n\n'+
 'Весь основной игровой прогресс сброшен.\n'+
 'Количество перерождений: '+s.rebirths+'\n'+
 'Постоянный бонус: +'+(s.rebirths*100)+'%'+
@@ -890,7 +1132,7 @@ const i=Number(id);
 if(!Number.isInteger(i)||i<0||i>=locations.length)return;
 
 if(!s.unlockedLocations.includes(i)){
-alert('🔒 Эта локация ещё закрыта!');
+alert('Эта локация ещё закрыта!');
 return;
 }
 
@@ -918,9 +1160,9 @@ s.coins+=w.reward;
 
 if(i===worlds.length-1&&!s.owned.includes('dimension_pet')){
 s.owned.push('dimension_pet');
-alert('🏆 Ты победил последнего босса и получил Бога измерений!');
+alert('Ты победил последнего босса и получил Бога измерений!');
 }else{
-alert('🏆 Босс побеждён! Награда: '+fmt(w.reward)+' монет. Теперь можно купить следующий мир!');
+alert('Босс побеждён! Награда: '+fmt(w.reward)+' монет. Теперь можно купить следующий мир!');
 }
 }
 
@@ -1005,7 +1247,7 @@ if(r<=0){prize=prizes[i];break;}
 }
 
 s.coins+=prize;
-alert('🎉 Ты выиграл '+fmt(prize)+' монет!');
+alert('Ты выиграл '+fmt(prize)+' монет!');
 });
 }
 
@@ -1020,7 +1262,7 @@ return;
 buy(1500,()=>{
 const item=available[Math.floor(Math.random()*available.length)];
 s.itemsOwned.push(item.id);
-alert('🎁 Получен предмет: '+item.icon+' '+item.name);
+alert('Получен предмет: '+item.name);
 });
 }
 
@@ -1059,209 +1301,13 @@ changed=true;
 if(changed)update();
 },1000);
 
+/* Подставляем иконки в статичную разметку */
+document.querySelectorAll('[data-ic]').forEach(el=>{
+el.outerHTML=ic(el.dataset.ic,Number(el.dataset.size)||20);
+});
+
 unlockLocationsForRebirths();
 update();
-
-/* =========================================
-   СИСТЕМА УНИКАЛЬНЫХ SVG-ИКОНОК
-   Каждому эмодзи соответствует свой значок.
-   Иконки генерируются без внешних библиотек.
-========================================= */
-
-(function initUniqueIcons(){
-
-const emojiCache=new Map();
-let iconCounter=0;
-
-const emojiPattern=
-/\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?)*|\p{Emoji_Presentation}(?:\uFE0F|\uFE0E)?/gu;
-
-function hashEmoji(value){
-let hash=2166136261;
-for(let i=0;i<value.length;i++){
-hash^=value.charCodeAt(i);
-hash=Math.imul(hash,16777619);
-}
-return hash>>>0;
-}
-
-function createIcon(emoji){
-if(emojiCache.has(emoji)){
-return emojiCache.get(emoji).cloneNode(true);
-}
-
-const hash=hashEmoji(emoji);
-const hue1=hash%360;
-const hue2=(hue1+65+(hash%90))%360;
-const gradientId='pechegor-gradient-'+(++iconCounter);
-
-const shapeType=hash%6;
-const rotation=(hash>>>5)%360;
-const dotCount=2+(hash%4);
-
-let mainShape='';
-
-if(shapeType===0){
-mainShape='<circle cx="16" cy="16" r="10.5" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>';
-}else if(shapeType===1){
-mainShape='<rect x="6" y="6" width="20" height="20" rx="5" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5" transform="rotate('+rotation+' 16 16)"/>';
-}else if(shapeType===2){
-mainShape='<path d="M16 3 L28 16 L16 29 L4 16 Z" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>';
-}else if(shapeType===3){
-mainShape='<path d="M16 3 C22 8 28 9 27 17 C26 25 21 29 16 29 C11 29 5 24 5 17 C4 10 11 8 16 3Z" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>';
-}else if(shapeType===4){
-mainShape='<path d="M16 3 L19.5 11.5 L29 12.5 L22 19 L24 28 L16 23 L8 28 L10 19 L3 12.5 L12.5 11.5 Z" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.3"/>';
-}else{
-mainShape='<path d="M7 5 Q16 1 25 5 L28 16 Q25 27 16 29 Q7 27 4 16Z" fill="url(#'+gradientId+')" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.5"/>';
-}
-
-let decorations='';
-
-for(let i=0;i<dotCount;i++){
-const angle=(Math.PI*2*i/dotCount)+(hash%100)/100;
-const x=16+Math.cos(angle)*((hash>>(i*3))%5+9);
-const y=16+Math.sin(angle)*((hash>>(i*4))%5+9);
-decorations+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${1.1+(i%2)*.5}" fill="#ffffff" fill-opacity=".85"/>`;
-}
-
-const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-svg.setAttribute('viewBox','0 0 32 32');
-svg.setAttribute('class','game-icon');
-svg.setAttribute('aria-hidden','true');
-svg.setAttribute('focusable','false');
-
-svg.innerHTML=`
-<defs>
-<linearGradient id="${gradientId}" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0%" stop-color="hsl(${hue1},95%,78%)"/>
-<stop offset="100%" stop-color="hsl(${hue2},85%,43%)"/>
-</linearGradient>
-</defs>
-<circle cx="16" cy="16" r="15" fill="#ffffff" fill-opacity=".07"/>
-${mainShape}
-<path d="M10 10 Q15 6 20 9" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.7" stroke-linecap="round"/>
-${decorations}
-<circle cx="16" cy="16" r="2" fill="#ffffff" fill-opacity=".8"/>
-`;
-
-emojiCache.set(emoji,svg.cloneNode(true));
-return svg;
-}
-
-function isIgnoredTextNode(node){
-const parent=node.parentElement;
-if(!parent)return true;
-return !!parent.closest('script,style,noscript,textarea,input,svg');
-}
-
-function replaceEmojiTextNode(node){
-if(!node||node.nodeType!==Node.TEXT_NODE)return;
-if(isIgnoredTextNode(node))return;
-
-const text=node.nodeValue;
-if(!text||!emojiPattern.test(text)){
-emojiPattern.lastIndex=0;
-return;
-}
-
-emojiPattern.lastIndex=0;
-
-const fragment=document.createDocumentFragment();
-let lastIndex=0;
-let match;
-
-while((match=emojiPattern.exec(text))!==null){
-if(match.index>lastIndex){
-fragment.appendChild(
-document.createTextNode(text.slice(lastIndex,match.index))
-);
-}
-
-fragment.appendChild(createIcon(match[0]));
-lastIndex=match.index+match[0].length;
-}
-
-if(lastIndex<text.length){
-fragment.appendChild(document.createTextNode(text.slice(lastIndex)));
-}
-
-node.parentNode.replaceChild(fragment,node);
-}
-
-function replaceEmojisInElement(element){
-if(!element)return;
-
-if(element.nodeType===Node.TEXT_NODE){
-replaceEmojiTextNode(element);
-return;
-}
-
-if(element.nodeType!==Node.ELEMENT_NODE&&element.nodeType!==Node.DOCUMENT_FRAGMENT_NODE)return;
-
-const walker=document.createTreeWalker(
-element,
-NodeFilter.SHOW_TEXT,
-{
-acceptNode(node){
-return isIgnoredTextNode(node)
-?NodeFilter.FILTER_REJECT
-:NodeFilter.FILTER_ACCEPT;
-}
-}
-);
-
-const textNodes=[];
-while(walker.nextNode()){
-textNodes.push(walker.currentNode);
-}
-
-textNodes.forEach(replaceEmojiTextNode);
-}
-
-/* Убираем эмодзи из заголовка вкладки и системных окон,
-   потому что браузерные окна не поддерживают SVG-иконки. */
-function removeEmojiCharacters(value){
-return String(value).replace(emojiPattern,'').replace(/\s{2,}/g,' ').trim();
-}
-
-document.title='ПЕЧЕГОР КЛИКЕР 02';
-
-const nativeAlert=window.alert.bind(window);
-const nativeConfirm=window.confirm.bind(window);
-
-window.alert=function(message){
-nativeAlert(removeEmojiCharacters(message));
-};
-
-window.confirm=function(message){
-return nativeConfirm(removeEmojiCharacters(message));
-};
-
-/* Заменяем все значки, которые уже появились на странице. */
-replaceEmojisInElement(document.body);
-
-/* Следим за обновлениями игры: магазином, питомцами,
-   порталами, наградами и другими динамическими элементами. */
-const iconObserver=new MutationObserver(records=>{
-for(const record of records){
-if(record.type==='characterData'){
-replaceEmojiTextNode(record.target);
-}else{
-record.addedNodes.forEach(node=>{
-replaceEmojisInElement(node);
-});
-}
-}
-});
-
-iconObserver.observe(document.body,{
-childList:true,
-subtree:true,
-characterData:true
-});
-
-})();
-
 </script>
 </body>
-   </html>
+</html>
